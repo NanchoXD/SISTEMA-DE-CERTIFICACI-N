@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPELC | Sistema de Certificación</title>
+    <!-- Tailwind CSS para el diseño rápido y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            primary: '#1e3a8a',
+                            success: '#16a34a',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen font-sans text-gray-800">
+
+    <!-- Encabezado / Header -->
+    <header class="bg-white shadow-md border-b-4 border-brand-primary">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <!-- Logotipo simulado del IPELC -->
+                <div class="w-16 h-16 bg-brand-primary text-white rounded-full flex items-center justify-center text-xl font-bold shadow-sm">
+                    IPELC
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-gray-800 leading-tight text-center md:text-left">
+                        INSTITUTO PLURINACIONAL DE<br>
+                        ESTUDIO DE LENGUAS Y CULTURAS
+                    </h1>
+                    <p class="text-sm text-gray-500 font-medium text-center md:text-left tracking-wide">
+                        SISTEMA DE CERTIFICACIÓN
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Contenedor flex para alinear los escudos horizontalmente -->
+            <div class="mt-4 md:mt-0 flex items-center gap-6">
+                
+                <!-- Escudo IPELC (Doble tamaño) -->
+                <div class="w-24 h-24 flex items-center justify-center">
+                    <img src="https://verifica.ipelc.gob.bo/images/logo_ipelc.png" alt="Escudo IPELC" class="max-w-full max-h-full object-contain drop-shadow-sm" onerror="this.style.display='none'">
+                </div>
+                
+                <!-- Escudo representativo (Doble tamaño) -->
+                <div class="w-24 h-24 flex items-center justify-center">
+                    <img src="https://verifica.ipelc.gob.bo/images/logo_estado.png" alt="Escudo de Bolivia" class="max-w-full max-h-full object-contain drop-shadow-sm" onerror="this.style.display='none'">
+                </div>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-4xl">
+        
+        <!-- Tarjeta de Verificación -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+            
+            <!-- Cabecera de la Tarjeta -->
+            <div class="bg-brand-primary px-6 py-4 flex items-center justify-between">
+                <h2 class="text-lg md:text-xl font-semibold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-qrcode"></i> VERIFICACIÓN DE CERTIFICADO
+                </h2>
+                <span class="bg-white text-brand-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Consulta en línea
+                </span>
+            </div>
+
+            <!-- Alerta de Éxito -->
+            <div class="bg-green-50 border-l-4 border-green-500 p-4 m-6 rounded-r flex items-start gap-4 shadow-sm">
+                <div class="flex-shrink-0 text-green-500 mt-0.5">
+                    <i class="fa-solid fa-circle-check text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-green-800 font-bold text-lg">Certificado Válido Encontrado</h3>
+                    <p class="text-green-700 text-sm mt-1">
+                        El código ingresado corresponde a un registro válido en nuestra base de datos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Datos del Certificado -->
+            <div class="px-6 pb-6">
+                
+                <div class="mb-6 pb-4 border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-sm text-gray-500 uppercase font-semibold">Código de Certificado</p>
+                        <p class="text-2xl font-mono font-bold text-gray-900 tracking-wider" id="display-code">
+                            0433
+                        </p>
+                    </div>
+                    <button onclick="window.print()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded transition-colors text-sm font-medium flex items-center gap-2 border border-gray-300 shadow-sm">
+                        <i class="fa-solid fa-print"></i> Imprimir Constancia
+                    </button>
+                </div>
+
+                <!-- Grid de información -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Nombres</span>
+                        <span class="block text-gray-800 font-medium">ADA GISSELLE</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Apellidos</span>
+                        <span class="block text-gray-800 font-medium">MARTINEZ SOSSA</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">C.I.</span>
+                        <span class="block text-gray-800 font-medium">5609945 BN</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Idioma/Nación</span>
+                        <span class="block text-gray-800 font-medium">GUARANI - JUAN AÑEMOTI</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Modalidad</span>
+                        <span class="block text-gray-800 font-medium">VIRTUAL</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Fecha Emisión</span>
+                        <span class="block text-gray-800 font-medium">14-11-2025</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Nivel Oral</span>
+                        <span class="block text-gray-800 font-medium">BÁSICO</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Nivel Escrito</span>
+                        <span class="block text-gray-800 font-medium">BÁSICO</span>
+                    </div>
+                </div>
+
+                <!-- Textos legales / Disclaimer -->
+                <div class="mt-8 space-y-4">
+                    <p class="text-sm text-gray-600 bg-gray-50 p-4 border border-gray-200 rounded text-center italic">
+                        "El Instituto acredita que los datos mostrados fueron emitidos por nuestra entidad, es cuanto se certifica en honor a la verdad."
+                    </p>
+                    
+                    <div class="bg-yellow-50 border border-yellow-200 p-4 rounded text-sm text-yellow-800 flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation mt-1"></i>
+                        <p>
+                            <strong>Importante:</strong> Si la información expuesta en esta pantalla coincide con la información impresa del documento físico que desea validar, el certificado puede considerarse válido, caso contrario es inválido o ha sido alterado.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Botón de retorno -->
+            <div class="bg-gray-50 border-t border-gray-200 px-6 py-4 flex justify-center">
+                <a href="#" class="bg-brand-dark hover:bg-gray-700 text-white font-medium py-2 px-8 rounded transition-colors duration-200 shadow">
+                    Volver a consultar
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página / Footer -->
+    <footer class="bg-brand-dark text-gray-300 py-8 mt-auto">
+        <div class="container mx-auto px-4 max-w-4xl text-center md:text-left grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+                <h4 class="text-white font-bold mb-3">IPELC</h4>
+                <p class="text-sm text-gray-400">Entidad descentralizada que desarrolla los procesos de investigación lingüística y cultural en el Estado Plurinacional de Bolivia.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3">Contacto</h4>
+                <ul class="text-sm text-gray-400 space-y-2">
+                    <li><i class="fa-solid fa-phone mr-2"></i> 71331543</li>
+                    <li><i class="fa-solid fa-envelope mr-2"></i> ipelc@ipelc.gob.bo</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3">Dirección Central</h4>
+                <p class="text-sm text-gray-400">
+                    <i class="fa-solid fa-location-dot mr-2"></i>
+                    Barrio Hamacas Plan 12,<br>Calle #1 N°4130<br>
+                    Santa Cruz de la Sierra, Bolivia
+                </p>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 max-w-4xl mt-8 pt-4 border-t border-gray-700 text-center text-xs text-gray-500">
+            &copy; 2026 Instituto Plurinacional de Estudio de Lenguas y Culturas. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Script para obtener el código desde la URL -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Extraer parámetros de la URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const codeFromUrl = urlParams.get('code');
+            
+            // Si hay un código en la URL (ej: ?code=01192780922025), lo mostramos.
+            // Si no, mostramos el que solicitaste por defecto.
+            const displayElement = document.getElementById('display-code');
+            
+            if (codeFromUrl) {
+                // Previene inyecciones XSS básicas
+                displayElement.textContent = codeFromUrl.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+        });
+    </script>
+</body>
+</html>
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-4xl">
+        
+        <!-- Tarjeta de Verificación -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+            
+            <!-- Cabecera de la Tarjeta -->
+            <div class="bg-brand-primary px-6 py-4 flex items-center justify-between">
+                <h2 class="text-lg md:text-xl font-semibold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-qrcode"></i> VERIFICACIÓN DE CERTIFICADO
+                </h2>
+                <span class="bg-white text-brand-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Consulta en línea
+                </span>
+            </div>
+
+            <!-- Alerta de Éxito -->
+            <div class="bg-green-50 border-l-4 border-green-500 p-4 m-6 rounded-r flex items-start gap-4 shadow-sm">
+                <div class="flex-shrink-0 text-green-500 mt-0.5">
+                    <i class="fa-solid fa-circle-check text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-green-800 font-bold text-lg">Certificado Válido Encontrado</h3>
+                    <p class="text-green-700 text-sm mt-1">
+                        El código ingresado corresponde a un registro válido en nuestra base de datos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Datos del Certificado -->
+            <div class="px-6 pb-6">
+                
+                <div class="mb-6 pb-4 border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-sm text-gray-500 uppercase font-semibold">Código de Certificado</p>
+                        <p class="text-2xl font-mono font-bold text-gray-900 tracking-wider" id="display-code">
+                            0433
+                        </p>
+                    </div>
+                    <button onclick="window.print()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded transition-colors text-sm font-medium flex items-center gap-2 border border-gray-300 shadow-sm">
+                        <i class="fa-solid fa-print"></i> Imprimir Constancia
+                    </button>
+                </div>
+
+                <!-- Grid de información -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Nombres</span>
+                        <span class="block text-gray-800 font-medium">ADA GISSELLE</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Apellidos</span>
+                        <span class="block text-gray-800 font-medium">MARTINEZ SOSSA</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">C.I.</span>
+                        <span class="block text-gray-800 font-medium">5609945 BN</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Idioma/Nación</span>
+                        <span class="block text-gray-800 font-medium">GUARANI - JUAN AÑEMOTI</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Modalidad</span>
+                        <span class="block text-gray-800 font-medium">VIRTUAL</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Fecha Emisión</span>
+                        <span class="block text-gray-800 font-medium">14-11-2025</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Nivel Oral</span>
+                        <span class="block text-gray-800 font-medium">BÁSICO</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded border border-gray-100">
+                        <span class="block text-xs text-gray-500 uppercase font-semibold mb-1">Nivel Escrito</span>
+                        <span class="block text-gray-800 font-medium">BÁSICO</span>
+                    </div>
+                </div>
+
+                <!-- Textos legales / Disclaimer -->
+                <div class="mt-8 space-y-4">
+                    <p class="text-sm text-gray-600 bg-gray-50 p-4 border border-gray-200 rounded text-center italic">
+                        "El Instituto acredita que los datos mostrados fueron emitidos por nuestra entidad, es cuanto se certifica en honor a la verdad."
+                    </p>
+                    
+                    <div class="bg-yellow-50 border border-yellow-200 p-4 rounded text-sm text-yellow-800 flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation mt-1"></i>
+                        <p>
+                            <strong>Importante:</strong> Si la información expuesta en esta pantalla coincide con la información impresa del documento físico que desea validar, el certificado puede considerarse válido, caso contrario es inválido o ha sido alterado.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Botón de retorno -->
+            <div class="bg-gray-50 border-t border-gray-200 px-6 py-4 flex justify-center">
+                <a href="#" class="bg-brand-dark hover:bg-gray-700 text-white font-medium py-2 px-8 rounded transition-colors duration-200 shadow">
+                    Volver a consultar
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página / Footer -->
+    <footer class="bg-brand-dark text-gray-300 py-8 mt-auto">
+        <div class="container mx-auto px-4 max-w-4xl text-center md:text-left grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+                <h4 class="text-white font-bold mb-3">IPELC</h4>
+                <p class="text-sm text-gray-400">Entidad descentralizada que desarrolla los procesos de investigación lingüística y cultural en el Estado Plurinacional de Bolivia.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3">Contacto</h4>
+                <ul class="text-sm text-gray-400 space-y-2">
+                    <li><i class="fa-solid fa-phone mr-2"></i> 71331543</li>
+                    <li><i class="fa-solid fa-envelope mr-2"></i> ipelc@ipelc.gob.bo</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3">Dirección Central</h4>
+                <p class="text-sm text-gray-400">
+                    <i class="fa-solid fa-location-dot mr-2"></i>
+                    Barrio Hamacas Plan 12,<br>Calle #1 N°4130<br>
+                    Santa Cruz de la Sierra, Bolivia
+                </p>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 max-w-4xl mt-8 pt-4 border-t border-gray-700 text-center text-xs text-gray-500">
+            &copy; 2026 Instituto Plurinacional de Estudio de Lenguas y Culturas. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Script para obtener el código desde la URL -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Extraer parámetros de la URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const codeFromUrl = urlParams.get('code');
+            
+            // Si hay un código en la URL (ej: ?code=01192780922025), lo mostramos.
+            // Si no, mostramos el que solicitaste por defecto.
+            const displayElement = document.getElementById('display-code');
+            
+            if (codeFromUrl) {
+                // Previene inyecciones XSS básicas
+                displayElement.textContent = codeFromUrl.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+        });
+    </script>
+</body>
+</html>
